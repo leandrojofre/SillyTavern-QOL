@@ -56,6 +56,10 @@ div.zoomed_avatar:has(.zoomed_avatar_img) {
         display: grid;
     }
 
+    .d-flex {
+        display: flex;
+    }
+
     .g-0 {
         gap: 0;
     }

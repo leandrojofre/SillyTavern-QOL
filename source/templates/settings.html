@@ -14,6 +14,17 @@
 					<span>Enable/Disable the extension</span>
 				</label>
 
+				<label class="flex-container">
+					<input id="qol-escape-legacy-macros" qol-setting="features/escapeLegacyMacros" type="checkbox" />
+
+                    <div class="d-flex flex-column">
+                        <span>Escape legacy macro syntax</span>
+                        <small class="text-quote-color">
+                            <code>&lt;User&gt;</code> - <code>&lt;Char&gt;</code> and <code>&lt;Group&gt;</code> won't be parsed as macros.
+                        </small>
+                    </div>
+				</label>
+
 				<label class="flex-container" title="Chat Completions: It will collapse consecutive newlines for every prompt, including messages. Text Completions: It will collapse newlines for the whole prompt string. This setting was made for Chat Completions and it is recommended for that API; for Text Completions use the Collapse Consecutive Newlines setting from the AI Response Formatting panel." data-i18n="[title]Chat Completions: It will collapse consecutive newlines for every prompt, including messages. Text Completions: It will collapse newlines for the whole prompt string. This setting was made for Chat Completions and it is recommended for that API; for Text Completions use the Collapse Consecutive Newlines setting from the AI Response Formatting panel.">
 					<input id="qol-simple-collapse-newlines" qol-setting="features/collapseNewlines" type="checkbox" />
 					<i class="right_menu_button fa-solid fa-circle-exclamation interactable" tabindex="0"></i>

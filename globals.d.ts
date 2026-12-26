@@ -16,6 +16,7 @@ declare namespace QualityOfLife {
         collapseNewlines: boolean;
         preventPageNavigation: boolean;
         guessAvatarFromContent: boolean;
+        escapeLegacyMacros: boolean;
     };
 
     type ExtensionSettings = {
