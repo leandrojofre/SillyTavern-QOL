@@ -105,7 +105,7 @@ function init() {
                 for (const item of arg.prompt) {
                     if (typeof item.content !== 'string') continue;
 
-                    item.content = item.content.replaceAll(/\n+/g, '\n');
+                    item.content = item.content.replaceAll(/\n+/g, '\n').trim();
                 }
             } else if (typeof arg.prompt === 'string') {
                 arg.prompt = arg.prompt.replaceAll(/\n+/g, '\n');
@@ -193,11 +193,16 @@ function init() {
                 entryGroup = entriesGroupedByWorld[worldID];
             }
 
-            const entryItem = loreEntryItemTemplate.clone().toggleClass('d-none', false).toggleClass('template', false);
+            const entryItem = loreEntryItemTemplate.clone()
+                .toggleClass('d-none', false)
+                .toggleClass('template', false);
+
+            const entryItemComment = entryItem.find('.qol-activated-entry-comment');
 
             entryItem.find('.qol-activated-entry-icon').text(lodash.escape(getEntryIcon(entry)));
-            entryItem.find('.qol-activated-entry-comment').html(lodash.escape(entry.comment));
-            entryItem.find('.qol-activated-entry-comment').prop('title', entry.comment);
+            entryItemComment.html(lodash.escape(entry.comment));
+            entryItemComment.prop('title', entry.content || entry.comment);
+            entryItemComment.attr('qol-comment', entry.comment);
 
             entryGroup.find('.qol-activated-world-entries').append(entryItem);
         }
