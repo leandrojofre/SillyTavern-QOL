@@ -23,6 +23,13 @@ export {
 /** @type {Array<WIEntry>} */
 let activatedWiEntries = [];
 
+/** @enum {string} */
+const lorebookSortingPopup = {
+    START: '#wi_sort_start',
+    STEP: '#wi_sort_step',
+    DIRECTION: '#wi_sort_ascending',
+}
+
 /**
  * @param {WIEntry} entry
  * @returns {string}
@@ -231,6 +238,30 @@ function init() {
 
         if (!extensionSettings.enabled || !extensionSettings.features.showActivatedWiEntries) return;
         if (args?.new?.successful) activatedWiEntries.push(...args.new.successful);
+    });
+
+    eventSource.on(eventTypes.POPUP_OPENED, function(/** @type {import('/scripts/popup.js').Popup} */ popup) {
+        QualityOfLife.log(eventTypes.POPUP_OPENED, popup);
+
+        const $popup = $(popup.body);
+        const isApplySortingMenu =
+            $popup.is(`:has(${lorebookSortingPopup.START})`)
+            || $popup.is(`:has(${lorebookSortingPopup.STEP})`)
+            || $popup.is(`:has(${lorebookSortingPopup.DIRECTION})`);
+
+        if (isApplySortingMenu) {
+            $popup.find(lorebookSortingPopup.DIRECTION)
+                .prop('checked', extensionSettings.features.defaultApplySortingDirection)
+                [0]?.dispatchEvent(new Event("input", { bubbles: false }));
+
+            $popup.find(lorebookSortingPopup.START)
+                .val(extensionSettings.features.defaultApplySortingStart)
+                [0]?.dispatchEvent(new Event("input", { bubbles: false }));
+
+            $popup.find(lorebookSortingPopup.STEP)
+                .val(extensionSettings.features.defaultApplySortingStep)
+                [0]?.dispatchEvent(new Event("input", { bubbles: false }));
+        }
     });
 
     const StatUsMaximus = Presence.ext('StatUsMaximus');

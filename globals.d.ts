@@ -17,6 +17,9 @@ declare namespace QualityOfLife {
         preventPageNavigation: boolean;
         guessAvatarFromContent: boolean;
         escapeLegacyMacros: boolean;
+        defaultApplySortingStart: number;
+        defaultApplySortingStep: number;
+        defaultApplySortingDirection: boolean;
     };
 
     type ExtensionSettings = {

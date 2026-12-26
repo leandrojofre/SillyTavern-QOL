@@ -96,6 +96,9 @@ const defaultSettings = {
         preventPageNavigation: false,
         guessAvatarFromContent: false,
         escapeLegacyMacros: false,
+        defaultApplySortingStart: 100,
+        defaultApplySortingStep: 1,
+        defaultApplySortingDirection: false,
     },
     customSamplers: {},
     debug: false,
@@ -814,8 +817,12 @@ async function loadSettingsMenu() {
     $('#qol-escape-legacy-macros').on('input', settingsBooleanButton);
     $('#qol-simple-user-input').on('input', settingsBooleanButton);
     $('#qol-simple-collapse-newlines').on('input', settingsBooleanButton);
-    $('#qol-show-activated-wi-entries').on('input', settingsBooleanButton);
     $('#qol-prevent-page-navigation').on('input', settingsBooleanButton);
+
+    $('#qol-show-activated-wi-entries').on('input', settingsBooleanButton);
+    $('#qol-default-apply-sorting-start').on('input', settingsNumberButton);
+    $('#qol-default-apply-sorting-step').on('input', settingsNumberButton);
+    $('#qol-default-apply-sorting-direction').on('input', settingsBooleanButton);
 
     $('#qol-zoom-char-avatar').on('input', settingsBooleanButton);
     $('#qol-zoom-zoomed-avatar-in-left-panel').on('input', settingsBooleanButton);
@@ -835,8 +842,12 @@ async function loadSettingsMenu() {
     $('#qol-escape-legacy-macros').prop('checked', extensionSettings.features.escapeLegacyMacros).trigger('input');
     $('#qol-simple-user-input').prop('checked', extensionSettings.features.simpleUserInput).trigger('input');
     $('#qol-simple-collapse-newlines').prop('checked', extensionSettings.features.collapseNewlines).trigger('input');
-    $('#qol-show-activated-wi-entries').prop('checked', extensionSettings.features.showActivatedWiEntries).trigger('input');
     $('#qol-prevent-page-navigation').prop('checked', extensionSettings.features.preventPageNavigation).trigger('input');
+
+    $('#qol-show-activated-wi-entries').prop('checked', extensionSettings.features.showActivatedWiEntries).trigger('input');
+    $('#qol-default-apply-sorting-start').prop('value', extensionSettings.features.defaultApplySortingStart).trigger('input');
+    $('#qol-default-apply-sorting-step').prop('value', extensionSettings.features.defaultApplySortingStep).trigger('input');
+    $('#qol-default-apply-sorting-direction').prop('checked', extensionSettings.features.defaultApplySortingDirection).trigger('input');
 
     $('#qol-zoom-char-avatar').prop('checked', extensionSettings.features.zoomCharacterAvatar).trigger('input');
     $('#qol-zoom-zoomed-avatar-in-left-panel').prop('checked', extensionSettings.features.zoomedAvatarInLeftPanel).trigger('input');
