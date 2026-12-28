@@ -43,11 +43,15 @@ export class AIHorde {
                 if (!worker.models.length) continue;
 
                 const $worker = $(`
-                    <div class="flex-container">
-                        <div class="flex-container flex-column g-0 p-5px flex-1 bg-ui-darker">
+                    <div class="flex-container flex-column-sm highlight-hover">
+                        <div class="flex-container flex-column g-0 p-5px flex-1 h-stretch bg-ui-darker">
                             <div class="flex-container">
                                 <small>${worker.name}</small>
-                                <small class="text-quote-color">${worker.trusted ? 'Trusted' : 'Not Trusted'}</small>
+
+                                <small>
+                                    <small class="text-quote-color">${worker.trusted ? 'Trusted' : 'Not Trusted'}</small>
+                                    <small>${worker.performance ?? 'Unknown speed'}</small>
+                                </small>
                             </div>
 
                             <div class="flex-container flex-column worker-models">
@@ -55,7 +59,7 @@ export class AIHorde {
                             </div>
                         </div>
 
-                        <div class="flex-container flex-column g-0 p-5px bg-ui-darker">
+                        <div class="flex-container flex-column g-0 p-5px flex-1 h-stretch bg-ui-darker">
                             <small class="text-quote-color">Response: ${worker.max_length}</small>
                             <small class="text-quote-color">Context: ${worker.max_context_length}</small>
                         </div>

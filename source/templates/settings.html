@@ -14,6 +14,17 @@
 					<span>Enable/Disable the extension</span>
 				</label>
 
+				<label class="flex-container">
+					<input id="qol-escape-legacy-macros" qol-setting="features/escapeLegacyMacros" type="checkbox" />
+
+                    <div class="d-flex flex-column">
+                        <span>Escape legacy macro syntax</span>
+                        <small class="text-quote-color">
+                            <code>&lt;User&gt;</code> - <code>&lt;Char&gt;</code> and <code>&lt;Group&gt;</code> won't be parsed as macros.
+                        </small>
+                    </div>
+				</label>
+
 				<label class="flex-container" title="Chat Completions: It will collapse consecutive newlines for every prompt, including messages. Text Completions: It will collapse newlines for the whole prompt string. This setting was made for Chat Completions and it is recommended for that API; for Text Completions use the Collapse Consecutive Newlines setting from the AI Response Formatting panel." data-i18n="[title]Chat Completions: It will collapse consecutive newlines for every prompt, including messages. Text Completions: It will collapse newlines for the whole prompt string. This setting was made for Chat Completions and it is recommended for that API; for Text Completions use the Collapse Consecutive Newlines setting from the AI Response Formatting panel.">
 					<input id="qol-simple-collapse-newlines" qol-setting="features/collapseNewlines" type="checkbox" />
 					<i class="right_menu_button fa-solid fa-circle-exclamation interactable" tabindex="0"></i>
@@ -25,12 +36,6 @@
 					<span>When sending messages, the automatic generation of a response is canceled</span>
 				</label>
 
-				<label class="flex-container" title="Trigger a message to generate the list, it will be displayed in the left side panel." data-i18n="[title]Trigger a message to generate the list, it will be displayed in the left side panel.">
-					<input id="qol-show-activated-wi-entries" qol-setting="features/showActivatedWiEntries" type="checkbox" />
-					<i class="right_menu_button fa-solid fa-circle-exclamation interactable" tabindex="0"></i>
-					<span>Show WI entries activated in the last generation</span>
-				</label>
-
 				<label class="flex-container" title="It prevents closing the page if you accidentally press the &quot;go back&quot; button." data-i18n="[title]It prevents closing the page if you accidentally press the &quot;go back&quot; button.">
 					<input id="qol-prevent-page-navigation" qol-setting="features/preventPageNavigation" type="checkbox" />
 					<i class="right_menu_button fa-solid fa-circle-exclamation interactable" tabindex="0"></i>
@@ -38,6 +43,35 @@
 					<span>Prevent leaving the tab on go back gesture</span>
 				</label>
 			</div>
+
+            <div class="flex-container flex-column separator-bottom">
+				<b>World Info</b>
+
+				<label class="flex-container" title="Trigger a message to generate the list, it will be displayed in the left side panel." data-i18n="[title]Trigger a message to generate the list, it will be displayed in the left side panel.">
+					<input id="qol-show-activated-wi-entries" qol-setting="features/showActivatedWiEntries" type="checkbox" />
+					<i class="right_menu_button fa-solid fa-circle-exclamation interactable" tabindex="0"></i>
+					<span>Show WI entries activated in the last generation</span>
+				</label>
+
+                <small class="text-quote-color">
+                    <span>The next settings override default values for the <code>Apply Current Sorting</code> popup</span>
+                </small>
+
+                <label>
+                    <small>Starting value</small>
+                    <input id="qol-default-apply-sorting-start" qol-setting="features/defaultApplySortingStart" class="text_pole flex1 m-0 p-0" type="number" min="0" step="1">
+                </label>
+
+                <label>
+                    <small>Step</small>
+                    <input id="qol-default-apply-sorting-step" qol-setting="features/defaultApplySortingStep" class="text_pole flex1 m-0 p-0" type="number" min="1" step="1">
+                </label>
+
+                <label class="flex-container mt-5px">
+                    <input id="qol-default-apply-sorting-direction" qol-setting="features/defaultApplySortingDirection" type="checkbox">
+                    <span>Ascending order</span>
+                </label>
+            </div>
 
 			<div class="flex-container flex-column separator-bottom">
 				<b>

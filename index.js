@@ -10,6 +10,7 @@ import * as eventSources from './source/js/eventSources.js';
 import * as slashCommands from './source/js/slashCommands.js';
 
 /** @typedef {QualityOfLife.ExtensionSettings} ExtensionSettings */
+/** @typedef {QualityOfLife.ExtensionSettingsFeatures} ExtensionSettingsFeatures */
 /** @typedef {QualityOfLife.HTMLTemplateGetOptions} HTMLTemplateGetOptions */
 /** @typedef {QualityOfLife.UserCharacter} UserCharacter */
 
@@ -58,6 +59,7 @@ const {
     groups,
     powerUserSettings,
     tags,
+    macros,
     SlashCommand,
     SlashCommandParser,
     SlashCommandArgument,
@@ -93,6 +95,10 @@ const defaultSettings = {
         collapseNewlines: false,
         preventPageNavigation: false,
         guessAvatarFromContent: false,
+        escapeLegacyMacros: false,
+        defaultApplySortingStart: 100,
+        defaultApplySortingStep: 1,
+        defaultApplySortingDirection: false,
     },
     customSamplers: {},
     debug: false,
@@ -497,8 +503,6 @@ function onBeforeUnload(e) {
 
 /** Creates and insert any button provided by the extension. */
 async function loadQOLFeatures() {
-    const { macros } = context();
-
     const $rightSendForm = document.getElementById('rightSendForm');
     const $send_but = document.getElementById('send_but');
     const $regenerate_but = document.createElement('div');
@@ -562,7 +566,7 @@ async function loadQOLFeatures() {
         handler() {
             return QualityOfLife.lastZoomedCharacter || '';
         },
-    })
+    });
 }
 
 //  * MARK:Interface
@@ -683,6 +687,42 @@ const settingsCallbacks = {
             enableBackProtection() :
             disableBackProtection();
     },
+
+    escapeLegacyMacros: Object.assign(
+        function () {
+            const { escapeHandler, restoreHandler } = settingsCallbacks.escapeLegacyMacros;
+
+            if (!extensionSettings.features.escapeLegacyMacros) {
+                macros.engine.removePreProcessor(escapeHandler);
+                macros.engine.removePreProcessor(restoreHandler);
+                return;
+            }
+
+            macros.engine.addPreProcessor(escapeHandler, {
+                priority: 15,
+                source: 'qol:legacy-markers-disable-start',
+            });
+
+            macros.engine.addPreProcessor(restoreHandler, {
+                priority: 25,
+                source: 'qol:legacy-markers-disable-end',
+            });
+        },
+        {
+            escapeHandler: (/** @type {string} */text) => text
+                .replace(/\<(USER)\>/gi, `<[Quality of Life - ${Date.now()}]$1>`)
+                .replace(/\<(BOT)\>/gi, `<[Quality of Life - ${Date.now()}]$1>`)
+                .replace(/\<(CHAR)\>/gi, `<[Quality of Life - ${Date.now()}]$1>`)
+                .replace(/\<(GROUP)\>/gi, `<[Quality of Life - ${Date.now()}]$1>`)
+                .replace(/\<(CHARIFNOTGROUP)\>/gi, `<[Quality of Life - ${Date.now()}]$1>`),
+            restoreHandler: (/** @type {string} */text) => text
+                .replace(/\<\[Quality of Life - \d+\](USER)\>/gi, `<$1>`)
+                .replace(/\<\[Quality of Life - \d+\](BOT)\>/gi, `<$1>`)
+                .replace(/\<\[Quality of Life - \d+\](CHAR)\>/gi, `<$1>`)
+                .replace(/\<\[Quality of Life - \d+\](GROUP)\>/gi, `<$1>`)
+                .replace(/\<\[Quality of Life - \d+\](CHARIFNOTGROUP)\>/gi, `<$1>`),
+        },
+    ),
 };
 
 /**
@@ -774,10 +814,15 @@ async function loadSettingsMenu() {
     $('#qol-check-configuration').on('click', displaySettings);
 
     $('#qol-activate-extension').on('input', settingsBooleanButton);
+    $('#qol-escape-legacy-macros').on('input', settingsBooleanButton);
     $('#qol-simple-user-input').on('input', settingsBooleanButton);
     $('#qol-simple-collapse-newlines').on('input', settingsBooleanButton);
-    $('#qol-show-activated-wi-entries').on('input', settingsBooleanButton);
     $('#qol-prevent-page-navigation').on('input', settingsBooleanButton);
+
+    $('#qol-show-activated-wi-entries').on('input', settingsBooleanButton);
+    $('#qol-default-apply-sorting-start').on('input', settingsNumberButton);
+    $('#qol-default-apply-sorting-step').on('input', settingsNumberButton);
+    $('#qol-default-apply-sorting-direction').on('input', settingsBooleanButton);
 
     $('#qol-zoom-char-avatar').on('input', settingsBooleanButton);
     $('#qol-zoom-zoomed-avatar-in-left-panel').on('input', settingsBooleanButton);
@@ -794,10 +839,15 @@ async function loadSettingsMenu() {
     log('loadHTMLSettings');
 
     $('#qol-activate-extension').prop('checked', extensionSettings.enabled).trigger('input');
+    $('#qol-escape-legacy-macros').prop('checked', extensionSettings.features.escapeLegacyMacros).trigger('input');
     $('#qol-simple-user-input').prop('checked', extensionSettings.features.simpleUserInput).trigger('input');
     $('#qol-simple-collapse-newlines').prop('checked', extensionSettings.features.collapseNewlines).trigger('input');
-    $('#qol-show-activated-wi-entries').prop('checked', extensionSettings.features.showActivatedWiEntries).trigger('input');
     $('#qol-prevent-page-navigation').prop('checked', extensionSettings.features.preventPageNavigation).trigger('input');
+
+    $('#qol-show-activated-wi-entries').prop('checked', extensionSettings.features.showActivatedWiEntries).trigger('input');
+    $('#qol-default-apply-sorting-start').prop('value', extensionSettings.features.defaultApplySortingStart).trigger('input');
+    $('#qol-default-apply-sorting-step').prop('value', extensionSettings.features.defaultApplySortingStep).trigger('input');
+    $('#qol-default-apply-sorting-direction').prop('checked', extensionSettings.features.defaultApplySortingDirection).trigger('input');
 
     $('#qol-zoom-char-avatar').prop('checked', extensionSettings.features.zoomCharacterAvatar).trigger('input');
     $('#qol-zoom-zoomed-avatar-in-left-panel').prop('checked', extensionSettings.features.zoomedAvatarInLeftPanel).trigger('input');
